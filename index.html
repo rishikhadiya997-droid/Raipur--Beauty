@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raipur Beauty</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f7f7f7;color:#222}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 13px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #ddd}
+.top{display:flex;align-items:center;gap:8px;padding:11px 12px}.logo{flex:1;font-size:21px;font-weight:800;color:#e91e63}
+.adminTop{background:#111;color:#fff;font-weight:700}.dots{font-size:25px;background:#fff}
+.search{display:block;width:calc(100% - 24px);margin:0 12px 10px;padding:11px;border:1px solid #ddd;border-radius:10px}
+.promo{background:#e91e63;color:#fff;text-align:center;font-weight:800;padding:9px;font-size:14px}
+.offer{background:#111;color:#fff;text-align:center;padding:9px;font-weight:700}
+.cats{display:flex;gap:7px;overflow:auto;padding:9px 12px;background:#fff;border-bottom:1px solid #eee}.cats button{white-space:nowrap;background:#eee}
+main{max-width:1000px;margin:auto;padding:12px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 5px #ddd}.pic{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee}
+.info{padding:10px}.name{font-weight:700}.desc{font-size:13px;color:#666;margin:5px 0}.price{font-size:18px;font-weight:800}
+.buy{width:100%;margin-top:8px;background:#e91e63;color:#fff;font-weight:700}
+.cartFloat{position:fixed;right:14px;bottom:14px;background:#e91e63;color:#fff;border-radius:25px;z-index:25;box-shadow:0 3px 12px #aaa}
+.menu{display:none;position:fixed;right:12px;top:57px;background:#fff;border:1px solid #ddd;border-radius:10px;box-shadow:0 4px 18px #aaa;z-index:50;min-width:190px}.menu button{display:block;width:100%;text-align:left;background:#fff;border-radius:0}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:100;padding:15px;overflow:auto}.box{background:#fff;max-width:700px;margin:4vh auto;padding:18px;border-radius:14px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;margin:5px 0 9px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{border:1px solid #ddd;border-radius:10px;padding:12px;text-align:center}.stat b{font-size:22px;display:block}
+.ordercard{border:1px solid #ddd;border-radius:10px;padding:11px;margin:8px 0;background:#fafafa}
+.aiButton{position:fixed;left:14px;bottom:14px;background:#111;color:#fff;border-radius:25px;z-index:25}.artistButton{position:fixed;left:14px;bottom:60px;background:#8e24aa;color:#fff;border-radius:25px;z-index:25}
+.steps{display:flex;gap:5px;margin:12px 0}.step{flex:1;text-align:center;background:#eee;padding:8px 3px;border-radius:7px;font-size:11px}.step.on{background:#e91e63;color:#fff;font-weight:bold}
+.thumbRow{display:flex;gap:7px;overflow:auto;margin:8px 0}.thumb{width:65px;height:65px;object-fit:cover;border-radius:7px;border:1px solid #ddd}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+.offerSee{background:#111;text-align:center;padding:0 0 9px}.offerSee button{background:#fff;color:#e91e63;font-weight:800;border-radius:18px;padding:7px 16px}.offerItem{border:1px solid #eee;border-radius:10px;padding:11px;margin:8px 0;background:#fff}.offerBrand{font-weight:800;font-size:16px}.offerDesc{color:#555;margin-top:4px;white-space:pre-wrap}''</style>
+\n<script id="lakme-makeup-catalog-2023-2026">
+const LAKME_MAKEUP_2023_2026=[{"id":202600001,"name":"Lakmé Xtraordin-airy Mattereal Mousse Foundation","price":899,"mrp":899,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Foundation","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Lightweight mousse foundation designed for an airy, smooth matte-looking base.","images":["","","",""],"video":"","shadeNames":["01 Classic Ivory","02 Rose Creme","03 Golden Sand","04 Golden Light","05 Beige Honey","06 Almond Honey"]},{"id":202600002,"name":"Lakmé Xtraordin-airy Compact","price":879,"mrp":879,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Face","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Lightweight compact for setting and refining the makeup base.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600003,"name":"Lakmé Powerplay Priming Powder Foundation","price":599,"mrp":599,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Foundation","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Priming powder foundation that combines base coverage with a smooth finish.","images":["","","",""],"video":"","shadeNames":["Ivory Fair","Rose Fair","Golden Sand","Beige Honey"]},{"id":202600004,"name":"Lakmé Unreal Blur Perfect Primer","price":350,"mrp":350,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Primer","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Blur-effect primer designed to smooth the appearance of pores and create an even makeup base.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600005,"name":"Lakmé Unreal Glow Primer","price":799,"mrp":799,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Primer","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Glow-enhancing primer designed to prep skin and add a luminous finish under makeup.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600006,"name":"Lakmé Unreal Cover Crème Concealer","price":625,"mrp":625,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Concealer","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Cream concealer for targeted coverage and evening the appearance of the complexion.","images":["","","",""],"video":"","shadeNames":["01 Ivory","02 Rose","03 Beige","04 Honey","05 Almond"]},{"id":202600007,"name":"Lakmé VitC Superglow Skin Perfecting Tint","price":399,"mrp":399,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Face","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Lightweight skin tint with Vitamin C positioning for a fresh, natural-looking makeup finish.","images":["","","",""],"video":"","shadeNames":["Fair","Light","Medium","Tan","Deep"]},{"id":202600008,"name":"Lakmé VitC Superglow Skin Perfecting Compact","price":325,"mrp":325,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Face","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Compact designed to perfect and set the complexion with a polished finish.","images":["","","",""],"video":"","shadeNames":["Ivory","Rose","Natural","Honey"]},{"id":202600009,"name":"Lakmé VitC Superglow Concealer","price":300,"mrp":300,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Concealer","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Concealer designed to brighten and perfect the appearance of the complexion.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600010,"name":"Lakmé VitC Superglow Makeup Fixer","price":299,"mrp":299,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Setting Spray","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Makeup fixing spray designed to help set the finished makeup look.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600011,"name":"Lakmé Absolute Luminous Skin Tint Foundation","price":875,"mrp":875,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Foundation","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Luminous skin tint foundation designed for a radiant, skin-like base.","images":["","","",""],"video":"","shadeNames":["Light","Medium","Tan","Deep"]},{"id":202600012,"name":"Lakmé Xtraordin-airy One-and-Done Tint","price":699,"mrp":699,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Face","brand":"Lakmé","launchPeriod":"2023-2026","desc":"One-and-done complexion tint designed for a quick, lightweight makeup look.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600013,"name":"Lakmé Absolute Loose Finishing Powder","price":699,"mrp":699,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Face","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Loose finishing powder for setting makeup and refining the final complexion.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600014,"name":"Lakmé 9to5 Powerplay Velvet Crème Highlighter","price":675,"mrp":675,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Highlighter","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Cream highlighter designed to add a soft, luminous highlight to the face.","images":["","","",""],"video":"","shadeNames":["Champagne","Gold","Rose Gold"]},{"id":202600015,"name":"Lakmé 9to5 Powerplay Velvet Crème Blush","price":599,"mrp":599,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Blush","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Cream blush designed to add a soft, fresh flush of colour.","images":["","","",""],"video":"","shadeNames":["Pink","Peach","Coral","Berry"]},{"id":202600016,"name":"Lakmé Facelift MultiSlayer Blush Stick","price":899,"mrp":899,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Blush","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Blush stick designed for easy application and buildable cheek colour.","images":["","","",""],"video":"","shadeNames":["Peach","Pink","Coral","Berry"]},{"id":202600017,"name":"Lakmé Facelift MultiSlayer Foundation Stick","price":899,"mrp":899,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Foundation","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Foundation stick designed for convenient, targeted complexion coverage.","images":["","","",""],"video":"","shadeNames":["Ivory","Beige","Natural","Sand","Honey","Caramel"]},{"id":202600018,"name":"Lakmé Facelift MultiSlayer Highlighter Stick","price":899,"mrp":899,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Highlighter","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Highlighter stick designed for quick, targeted luminosity.","images":["","","",""],"video":"","shadeNames":["Champagne","Gold","Rose Gold"]},{"id":202600019,"name":"Lakmé Facelift Brow Sculpt Palette","price":750,"mrp":750,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eyebrow","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Brow palette designed to define and sculpt the brows.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600020,"name":"Lakmé Absolute Micro Brow Perfecter","price":800,"mrp":800,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eyebrow","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Micro brow product designed for precise brow definition.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600021,"name":"Lakmé Absolute Instant Airbrush Concealer Pen","price":699,"mrp":699,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Concealer","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Concealer pen designed for quick, precise complexion correction.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600022,"name":"Lakmé Unreal Precision Liquid Eye Liner","price":699,"mrp":699,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Precision liquid eyeliner designed for defined eye looks.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600023,"name":"Lakmé Ultimate Glam Eye Liner","price":199,"mrp":199,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Eye liner designed to create defined, glamorous eye looks.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600024,"name":"Lakmé Glitterati Collection Shine Eyeliner","price":550,"mrp":550,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Shine eyeliner from the Glitterati collection for a statement eye look.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600025,"name":"Lakmé Glitterati Gel Eye Pencil","price":650,"mrp":650,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Gel eye pencil designed for smooth, defined eye looks with a statement finish.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600026,"name":"Lakmé Eyeconic Ultra Smooth Kohl Liner","price":499,"mrp":499,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Ultra-smooth kohl liner designed for easy, defined eye application.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600027,"name":"Lakmé 9to5 Eyeconic Liquid Eyeliner","price":325,"mrp":325,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Liquid eyeliner designed for defined and precise eye lines.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600028,"name":"Lakmé 9 to 5 Eyeconic Curling Mascara","price":475,"mrp":475,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Mascara","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Curling mascara designed to enhance the appearance of lashes.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600029,"name":"Lakmé Absolute Flutter Secrets Volumizing Mascara","price":675,"mrp":675,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Mascara","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Volumizing mascara designed to enhance lash volume and definition.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600030,"name":"Lakmé 9to5 Eyeconic Shadow Stack","price":699,"mrp":699,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye Shadow","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Eye shadow stack designed for coordinated, layered eye looks.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600031,"name":"Lakmé 9 to 5 Eye Color Quartet Eye Shadow","price":700,"mrp":700,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye Shadow","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Four-colour eye shadow palette designed for versatile eye looks.","images":["","","",""],"video":"","shadeNames":["Mystic Nudes","Pink Powerhouse","Sultry Gold","Bold Drama"]},{"id":202600032,"name":"Lakmé 9 to 5 Eye Color Quartet Eye Shadow, Mystic Nudes","price":700,"mrp":700,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye Shadow","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Mystic Nudes eye shadow quartet for neutral, versatile eye looks.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600033,"name":"Lakmé Rouge Bloom Eyeshadow Pro-Palette","price":1799,"mrp":1799,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye Shadow","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Professional-style eyeshadow palette designed for varied eye looks.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600034,"name":"Lakmé Glitterati Chroma Chic Eye Shadow Palette","price":1199,"mrp":1199,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye Shadow","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Chroma Chic eyeshadow palette designed for statement and multi-dimensional eye looks.","images":["","","",""],"video":"","shadeNames":["Golden Gleam","Silver Shimmer Bomb","Copper Crush","Sunlit Sepia"]},{"id":202600035,"name":"Lakmé Be-jewel Multichrome Eyeshadow","price":1499,"mrp":1499,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye Shadow","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Multichrome eyeshadow designed to create a shifting, statement eye finish.","images":["","","",""],"video":"","shadeNames":["Mandarino","Blackcurrant","Raspberry","Candy Floss","Lagoon","Spearmint","Matcha","Limoncello"]},{"id":202600036,"name":"Lakmé Be-jewel Satin Eye Tint","price":750,"mrp":750,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye Shadow","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Satin eye tint designed for a smooth, luminous one-step eye look.","images":["","","",""],"video":"","shadeNames":["Natural Pearl","Rose Silk","Golden Medium","Soft Coral"]},{"id":202600037,"name":"Lakmé Absolute Facelife Palette","price":900,"mrp":900,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Face Palette","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Multi-use face palette designed for coordinated face makeup looks.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600038,"name":"Lakmé Glitterati Face Palette","price":1199,"mrp":1199,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Face Palette","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Glitterati face palette designed to create a coordinated statement makeup look.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600039,"name":"Lakmé Lip Love Lip & Cheek","price":325,"mrp":325,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lip & Cheek","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Multi-use lip and cheek colour designed for a coordinated flush.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600040,"name":"Lakmé Absolute Beyond Matte Lip","price":750,"mrp":750,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lipstick","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Matte lip colour designed for a bold, high-impact lip look.","images":["","","",""],"video":"","shadeNames":["Nude","Pink","Coral","Red","Berry","Brown"]},{"id":202600041,"name":"Lakmé Rouge Bloom Powder Matte Bullet","price":999,"mrp":999,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lipstick","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Powder-matte bullet lipstick designed for a rich matte lip finish.","images":["","","",""],"video":"","shadeNames":["My Lips But Better","Coral Queen","Grapevine Goddess","Cherry Bomb","Day Queen"]},{"id":202600042,"name":"Lakmé Rouge Bloom Matte Lip Liquid","price":1199,"mrp":1199,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lip Liquid","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Matte liquid lip colour designed for an intense, statement lip look.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600043,"name":"Lakmé Absolute Sheer Lip Mousse","price":650,"mrp":650,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lip","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Sheer lip mousse designed for a soft, lightweight lip colour.","images":["","","",""],"video":"","shadeNames":["102 Crimson Sky","302 Cocoa Sin"]},{"id":202600044,"name":"Lakmé Forever Matte Lip Crayon","price":399,"mrp":399,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lip Crayon","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Matte lip crayon designed for easy, defined lip colour application.","images":["","","",""],"video":"","shadeNames":["Nude","Pink Rose","Coral","Red","Berry"]},{"id":202600045,"name":"Lakmé 9 to 5 Primer + Matte Lipstick","price":550,"mrp":550,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lipstick","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Primer plus matte lipstick designed to prep and colour lips in one routine.","images":["","","",""],"video":"","shadeNames":["Nude","Pink Rose","Coral","Cinnamon","Cocoa"]},{"id":202600046,"name":"Lakmé 9to5 Overtime Shine Tinted Lip Oil","price":799,"mrp":799,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lip Oil","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Tinted lip oil designed to add lip colour with a glossy, comfortable-looking finish.","images":["","","",""],"video":"","shadeNames":["Rose","Coral","Berry","Nude"]},{"id":202600047,"name":"Lakmé 9to5 Hya Beach Edit Lipstick + Liner Duo","price":899,"mrp":899,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lip Duo","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Lipstick and liner duo designed for a coordinated defined lip look.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600048,"name":"Lakmé 9to5 Hya Matte Beach Edit Lip Gloss Stain","price":799,"mrp":799,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lip Stain","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Gloss-stain lip colour designed for a glossy-looking, tinted lip finish.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600049,"name":"Lakmé 9to5 Hya Matte Lip Liquid","price":799,"mrp":799,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lip Liquid","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Matte liquid lip colour designed for a defined, long-wear-looking lip finish.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600050,"name":"Lakmé Glitterati Lip Glaze","price":899,"mrp":899,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lip","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Lip glaze from the Glitterati collection for a glossy statement lip.","images":["","","",""],"video":"","shadeNames":["Clear","Pink","Coral","Berry"]},{"id":202600051,"name":"Lakmé Ultimate Glam Liquid Lipstick","price":450,"mrp":450,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Liquid Lipstick","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Liquid lipstick designed for a defined, glamorous lip look.","images":["","","",""],"video":"","shadeNames":["Nude","Pink Rose","Coral","Cinnamon","Cocoa"]},{"id":202600052,"name":"Lakmé Ultimate Glam Satin Matte Lipstick","price":350,"mrp":350,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lipstick","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Satin-matte lipstick designed for a smooth, polished lip finish.","images":["","","",""],"video":"","shadeNames":["Nude","Pink Rose","Coral","Cinnamon","Cocoa"]},{"id":202600053,"name":"Lakmé Ultimate Glam Eyeshadow","price":399,"mrp":399,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Eye Shadow","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Eyeshadow designed for glamorous, versatile eye looks.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600054,"name":"Lakmé Be-Jewel Shimmer Lip Liquid","price":1199,"mrp":1199,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Lip Liquid","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Shimmer lip liquid designed for a luminous, statement lip finish.","images":["","","",""],"video":"","shadeNames":["Golden Gleam","Pink Rose","Coral Queen","Grapevine Goddess"]},{"id":202600055,"name":"Lakmé Be-Jewel Luminous Skin Tint","price":1199,"mrp":1199,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Face","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Luminous skin tint designed to create a radiant, skin-like complexion.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600056,"name":"Lakmé Be-Jewel Luminous Setting Spray","price":750,"mrp":750,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Setting Spray","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Luminous setting spray designed to finish and set a radiant makeup look.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600057,"name":"Lakmé 9 to 5 Hya Beach Edit Cushion Foundation","price":999,"mrp":999,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Foundation","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Cushion foundation designed for convenient application and a smooth complexion finish.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600058,"name":"Lakmé 9to5 Hya Beach Edit SPF Blush","price":699,"mrp":699,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Blush","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Beach Edit blush designed to add fresh cheek colour.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600059,"name":"Lakmé 9to5 Hya Beach Edit SPF Corrector + Concealer","price":799,"mrp":799,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Corrector/Concealer","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Dual complexion corrector and concealer designed for targeted correction and coverage.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600060,"name":"Lakmé 9 to 5 Hya Beach Edit SPF Setting Spray","price":599,"mrp":599,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Setting Spray","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Beach Edit setting spray designed to finish and set makeup.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600061,"name":"Lakmé 9to5 Hya Matte Liquid Concealer","price":699,"mrp":699,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Concealer","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Matte liquid concealer designed for complexion coverage with a matte-looking finish.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600062,"name":"Lakmé 9to5 Hya Matte Pressed Powder","price":625,"mrp":625,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Face","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Pressed powder designed to set and refine the makeup base.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600063,"name":"Lakmé VitC Superglow Primer","price":399,"mrp":399,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Primer","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Vitamin C Superglow primer designed to prep the complexion for makeup.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600064,"name":"Lakmé VitC Superglow Primer + Concealer Combo","price":699,"mrp":699,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Combo","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Primer and concealer combo designed to prep and perfect the complexion.","images":["","","",""],"video":"","shadeNames":[]},{"id":202600065,"name":"Lakmé VitC Superglow Tint + Setting Spray Combo","price":698,"mrp":698,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","category":"Combo","brand":"Lakmé","launchPeriod":"2023-2026","desc":"Tint and setting spray combo designed for a complete lightweight makeup finish.","images":["","","",""],"video":"","shadeNames":[]}];
+(function seedLakmeMakeupCatalog(){
+  try{
+    const raw=localStorage.getItem("rb_products");
+    let current=raw?JSON.parse(raw):[];
+    const names=new Set(current.map(p=>String(p.name||"").toLowerCase()));
+    let changed=false;
+    LAKME_MAKEUP_2023_2026.forEach(p=>{
+      if(!names.has(p.name.toLowerCase())){ current.push(p); changed=true; }
+    });
+    if(changed) localStorage.setItem("rb_products",JSON.stringify(current));
+  }catch(e){ console.error(e); }
+})();
+const subject=encodeURIComponent('Raipur Beauty Customer Feedback');
+  const body=encodeURIComponent(
+    'Customer Name: '+name+'\n'+
+    'Customer Email: '+email+'\n\n'+
+    'Feedback:\n'+text
+  );
+  window.location.href='mailto:rishikhadiya997@gmail.com?subject='+subject+'&body='+body;
+}
+
+const subject=encodeURIComponent('Raipur Beauty Customer Support');
+  const body=encodeURIComponent(
+    'Customer Name: '+name+'\n'+
+    'Mobile No.: '+mobile+'\n'+
+    'Email ID: '+email+'\n\n'+
+    'Message:\n'+message
+  );
+  window.location.href='mailto:rishikhadiya997@gmail.com?subject='+subject+'&body='+body;
+}
+
+</script>
+<script id="nykaa-lakme-makeup-final-seed">
+const NYKAA_LAKME_MAKEUP_FINAL=[{"id":204000001,"name":"Lakme Forever Matte Compact, Smooth Finish, Lasts For 12 Hrs","brand":"Lakmé","category":"Face","price":269,"mrp":269,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Forever Matte Compact, Smooth Finish, Lasts For 12 Hrs","shadeCount":5,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":20,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-forever-matte-compact-smooth-finish-lasts-for-12-hrs"},{"id":204000002,"name":"Lakme 9to5 HyaGloss Powerplump Lip Oil","brand":"Lakmé","category":"Lip Oil","price":849,"mrp":849,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme 9to5 HyaGloss Powerplump Lip Oil","shadeCount":7,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":10,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-9to5-hyagloss-powerplump-lip-oil"},{"id":204000003,"name":"Lakme Eyeconic Kajal Deep Black Twist Up Pencil & Matte Finish","brand":"Lakmé","category":"Eye","price":450,"mrp":450,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Eyeconic Kajal Deep Black Twist Up Pencil & Matte Finish","shadeCount":0,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":25,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-eyeconic-kajal-deep-black-twist-up-pencil-matte-finish"},{"id":204000004,"name":"Lakme Xtraordin-Airy Mattereal Mousse Foundation, Matte Finish, With SPF8","brand":"Lakmé","category":"Foundation","price":1099,"mrp":1099,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Xtraordin-Airy Mattereal Mousse Foundation, Matte Finish, With SPF8","shadeCount":6,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":45,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-xtraordin-airy-mattereal-mousse-foundation-matte-finish-with-spf8"},{"id":204000005,"name":"Lakme 9to5 Hya Beach Edit Lip Gloss Stain, Hydrating, Lasting","brand":"Lakmé","category":"Lip","price":799,"mrp":799,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme 9to5 Hya Beach Edit Lip Gloss Stain, Hydrating, Lasting","shadeCount":6,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":10,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-9to5-hya-beach-edit-lip-gloss-stain-hydrating-lasting"},{"id":204000006,"name":"Lakme Unreal Blur Perfect Face Primer","brand":"Lakmé","category":"Primer","price":899,"mrp":899,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Unreal Blur Perfect Face Primer","shadeCount":3,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":40,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-unreal-blur-perfect-face-primer"},{"id":204000007,"name":"Lakme 9 to 5 Forever Matte Lip Crayon","brand":"Lakmé","category":"Lip Crayon","price":399,"mrp":399,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme 9 to 5 Forever Matte Lip Crayon","shadeCount":20,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":10,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-9-to-5-forever-matte-lip-crayon"},{"id":204000008,"name":"Lakme Forever Matte Face Powder, Matte Finish, Oil Control","brand":"Lakmé","category":"Face","price":250,"mrp":250,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Forever Matte Face Powder, Matte Finish, Oil Control","shadeCount":2,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":10,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-forever-matte-face-powder-matte-finish-oil-control"},{"id":204000009,"name":"Lakme 9to5 Hya Beach Edit Blush, SPF 30, Creamy Texture, Dewy","brand":"Lakmé","category":"Blush","price":699,"mrp":699,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme 9to5 Hya Beach Edit Blush, SPF 30, Creamy Texture, Dewy","shadeCount":6,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":10,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-9to5-hya-beach-edit-blush-spf-30-creamy-texture-dewy"},{"id":204000010,"name":"Lakme Xtraordin-Airy Velvet Matte Lip Mousse","brand":"Lakmé","category":"Lip","price":990,"mrp":990,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Xtraordin-Airy Velvet Matte Lip Mousse","shadeCount":9,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":35,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-xtraordin-airy-velvet-matte-lip-mousse"},{"id":204000011,"name":"Lakme 9 to 5 Eyeconic Liquid Eyeliner","brand":"Lakmé","category":"Eye","price":325,"mrp":325,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme 9 to 5 Eyeconic Liquid Eyeliner","shadeCount":3,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":30,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-9-to-5-eyeconic-liquid-eyeliner"},{"id":204000012,"name":"Lakme Xtraordin-Airy Compact, 2 In 1 Compact + Foundation, Lightweight, SPF17","brand":"Lakmé","category":"Face","price":999,"mrp":999,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Xtraordin-Airy Compact, 2 In 1 Compact + Foundation, Lightweight, SPF17","shadeCount":6,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":30,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-xtraordin-airy-compact-2-in-1-compact-foundation-lightweight-spf17"},{"id":204000013,"name":"Lakme 9to5 Hya Beach Edit, Lipstick + Liner Duo, SPF 30, Hydrating","brand":"Lakmé","category":"Lip","price":899,"mrp":899,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme 9to5 Hya Beach Edit, Lipstick + Liner Duo, SPF 30, Hydrating","shadeCount":10,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":10,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-9to5-hya-beach-edit-lipstick-liner-duo-spf-30-hydrating"},{"id":204000014,"name":"Lakme 9to5 Hya Beach Edit Cushion Foundation, SPF 40, Hydrating","brand":"Lakmé","category":"Foundation","price":999,"mrp":999,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme 9to5 Hya Beach Edit Cushion Foundation, SPF 40, Hydrating","shadeCount":12,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":10,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-9to5-hya-beach-edit-cushion-foundation-spf-40-hydrating"},{"id":204000015,"name":"Lakme Be-Jewel Luminous Setting Spray - Weightless Mist","brand":"Lakmé","category":"Setting Spray","price":750,"mrp":750,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Be-Jewel Luminous Setting Spray - Weightless Mist","shadeCount":0,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":10,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-be-jewel-luminous-setting-spray-weightless-mist"},{"id":204000016,"name":"Lakme Forever Matte Liquid Lip Color, 16Hr Lipstick, Lightweight & Transferproof","brand":"Lakmé","category":"Lipstick","price":450,"mrp":450,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Forever Matte Liquid Lip Color, 16Hr Lipstick, Lightweight & Transferproof","shadeCount":47,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":25,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-forever-matte-liquid-lip-color-16hr-lipstick-lightweight-transferproof"},{"id":204000017,"name":"Lakme Facelift MultiSlayer Contour Stick","brand":"Lakmé","category":"Contour","price":999,"mrp":999,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Facelift MultiSlayer Contour Stick","shadeCount":1,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":25,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-facelift-multislayer-contour-stick"},{"id":204000018,"name":"Lakme 9 To 5 Eyeconic Curling Mascara, Smudgeproof, Waterproof","brand":"Lakmé","category":"Mascara","price":475,"mrp":475,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme 9 To 5 Eyeconic Curling Mascara, Smudgeproof, Waterproof","shadeCount":1,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":30,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-9-to-5-eyeconic-curling-mascara-smudgeproof-waterproof"},{"id":204000019,"name":"Lakme 9 to 5 Eyeconic Kajal, Waterproof, Smudgeproof, lasts 24 Hrs","brand":"Lakmé","category":"Eye","price":350,"mrp":350,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme 9 to 5 Eyeconic Kajal, Waterproof, Smudgeproof, lasts 24 Hrs","shadeCount":6,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":30,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-9-to-5-eyeconic-kajal-waterproof-smudgeproof-lasts-24-hrs"},{"id":204000020,"name":"Lakme Vitamin C Superglow Skin Perfecting Tint with 3% Vit C","brand":"Lakmé","category":"Face","price":449,"mrp":449,"offerType":"auto","manualDiscount":0,"stock":10,"quantity":10,"expiryDate":"2027-12-31","desc":"Lakme Vitamin C Superglow Skin Perfecting Tint with 3% Vit C","shadeCount":10,"shadeNames":[],"images":["","","",""],"video":"","nykaaDiscount":15,"nykaaProductPage":"https://www.nykaa.com/search/result/?q=lakme-vitamin-c-superglow-skin-perfecting-tint-with-3-vit-c"}];
+(function(){try{const k='rb_products';let a=JSON.parse(localStorage.getItem(k)||'[]');const names=new Set(a.map(p=>String(p.name||'').toLowerCase()));NYKAA_LAKME_MAKEUP_FINAL.forEach(p=>{if(!names.has(p.name.toLowerCase()))a.push(p)});localStorage.setItem(k,JSON.stringify(a));}catch(e){console.error(e)}})();
+</script>
+</head>
+<body>
+<header>
+<div class="top"><div class="logo">💄 Raipur Beauty</div><button class="adminTop" onclick="openAdminLogin()">🔐 Admin</button><button class="dots" onclick="toggleMenu()">⋮</button></div>
+<input id="search" class="search" placeholder="Search products..." oninput="renderProducts()">
+</header>
+<div id="promo" class="promo"></div>
+<div id="offer" class="offer"></div><div class="offerSee"><button onclick="openOffers()">🔥 Tap to See Offers</button></div>
+<div class="cats">
+<button onclick="setCat('All')">All</button><button onclick="setCat('Skin')">Skin</button><button onclick="setCat('Face')">Face</button><button onclick="setCat('Eye')">Eye</button><button onclick="setCat('Lip')">Lip</button><button onclick="setCat('Nail')">Nail</button>
+</div>
+
+<div id="menu" class="menu">
+<button onclick="openCart()">🛒 Cart</button><button onclick="openMyOrders()">📦 My Orders</button><button onclick="openTrack()">📦 Track Order</button><button onclick="openProductRequest()">📝 Product Request</button><button onclick="openDeliveryRequest()">🚚 Delivery Request</button><button onclick="openFeedback()">✉️ Customer Support</button><button onclick="openInventory()">📦 Inventory</button><button onclick="openAI()">🤖 Beauty AI</button><button onclick="openArtist()">💄 Book Makeup Artist</button><button onclick="openAdminLogin()">🔐 Admin</button>
+</div>
+
+<main><div id="products" class="grid"></div></main>
+
+<button class="aiButton" onclick="openAI()">🤖 Beauty AI</button>
+<button class="artistButton" onclick="openArtist()">💄 Book Artist</button>
+<button class="cartFloat" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+
+<!-- Login -->
+<div id="loginModal" class="modal"><div class="box">
+<h2>🔐 Admin Login</h2><input id="adminPassword" type="password" placeholder="Admin password">
+<button class="buy" onclick="loginAdmin()">Login</button><button onclick="closeModal('loginModal')">Cancel</button>
+</div></div>
+
+<!-- Admin -->
+<div id="adminModal" class="modal"><div class="box">
+<h2>📊 Admin Dashboard</h2>
+<div class="statgrid"><div class="stat"><b id="sOrders">0</b>Orders</div><div class="stat"><b id="sSales">₹0</b>Sales</div><div class="stat"><b id="sCustomers">0</b>Customers</div><div class="stat"><b id="sActive">0</b>Active</div></div>
+<h3>🔥 Top Promotion</h3>
+<input id="promoTitle" placeholder="RAIPUR BEST OFFER">
+<input id="promoDate" placeholder="15 August - 20 August">
+<input id="promoAmount" placeholder="UP TO 30% OFF">
+<button onclick="savePromo()">Update Top Banner</button>
+<h3>🎁 Offer</h3>
+<select id="offerMode"><option value="auto">Auto Offer</option><option value="manual">Manual Offer</option></select>
+<input id="offerText" placeholder="Example: 🔥 Buy 2 = 10% OFF">
+<button onclick="saveOffer()">Update Offer</button>
+<h4>🏷️ Brand-wise Offers — Maximum 15 Brands</h4>
+<p style="font-size:12px;color:#666">Har line mein: <b>Brand Name — Customer ko jo exact offer dikhana hai</b>.</p>
+<textarea id="brandOffers" rows="10" maxlength="2500" placeholder="Lakmé — Buy 2 = 10% OFF
+Maybelline — Flat 15% OFF
+MAC — Up to 20% OFF
+L'Oréal — Flat ₹100 OFF"></textarea>
+<button onclick="saveBrandOffers()">Save 15 Brand Offers</button><button onclick="clearBrandOffers()" style="margin-left:6px">Clear All</button>
+<div id="brandOfferCount" style="font-size:12px;color:#777;margin-top:6px"></div>
+<hr>
+<h3>📊 Sales History (Permanent)</h3>
+<div class="ordercard">Total Sales: <b>₹${salesHistory.reduce((a,o)=>a+Number(o.total||0),0)}</b> • Sales Records: <b>${salesHistory.length}</b><br><span class="small">Customer/order data delete karne par bhi yeh history delete nahi hogi.</span></div>
+<h3>👥 Customer / Order Data</h3><button onclick="openLoyalCustomers()">⭐ Loyal Customers</button><button onclick="deleteCustomerData()" style="background:#b00020;color:#fff">🗑️ Delete Customer Data</button>
+<input id="adminSearch" placeholder="Search name, mobile or tracking ID" oninput="renderAdmin()">
+<div id="adminOrders"></div>
+<hr>
+<h3>➕ Add Product</h3>
+<input id="pName" placeholder="Product name"><div class="row"><input id="pPrice" type="number" placeholder="Price ₹"><input id="pStock" type="number" placeholder="Stock"></div>
+<select id="pCat"><option>Skin</option><option>Face</option><option>Eye</option><option>Lip</option><option>Nail</option></select>
+<textarea id="pDesc" placeholder="Description"></textarea><input id="pShades" placeholder="Shade names (comma separated)"><label class="small">Expiry Date (manual) <input id="pExp" type="date"></label><input id="pImage" type="file" accept="image/*" multiple><input id="pVideo" type="file" accept="video/*"><select id="pOfferType"><option value="auto">Auto Offer</option><option value="manual">Manual Offer</option></select><input id="pManualOff" type="number" placeholder="Manual offer %">
+<button class="buy" onclick="addProduct()">Add Product</button>
+<br><br><button onclick="closeModal('adminModal')">Close</button><button onclick="logout()" style="margin-left:6px">Logout</button>
+</div></div>
+
+<!-- Product -->
+<div id="productModal" class="modal"><div class="box"><div id="productDetail"></div><button onclick="closeModal('productModal')">Close</button></div></div>
+
+<!-- Inventory -->
+<div id="inventoryModal" class="modal"><div class="box">
+<h2>📦 Inventory</h2>
+<p class="small">Admin ke add kiye hue products yahan automatically save honge. Search karke product ki poori details dekhein.</p>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0"><label><input type="checkbox" id="inventorySelectAll" onchange="toggleAllInventory(this.checked)" style="width:auto"> Select All</label><button class="danger" onclick="deleteSelectedInventory()">🗑️ Delete Selected</button></div>
+<div style="margin:8px 0;padding:10px;border:1px solid #e7bfd3;border-radius:10px;background:#fff7fb;font-size:13px"><b>Nykaa Lakmé Makeup Sync</b><br>Nykaa-listed Lakmé makeup products are seeded with current MRP, current Nykaa discount reference, shade count, quantity 10, expiry 12/2027 and <b>Auto Offer</b>. The Nykaa discount is reference-only; your Admin Auto Offer controls the actual customer price.</div><input id="inventorySearch" placeholder="🔎 Search product, category ya description..." oninput="renderInventory()">
+<div id="inventoryList"></div>
+<button onclick="closeModal('inventoryModal')">Close</button>
+</div></div>
+
+<!-- Cart -->
+<div id="cartModal" class="modal"><div class="box">
+<h2>🛒 Your Cart</h2><div id="cartItems"></div><h3 id="cartTotal"></h3><div id="offerApplied" style="color:#188038;font-weight:700"></div><button id="applyOfferBtn" class="buy" onclick="applyCurrentOffer()">🎁 Apply Offer</button>
+<input id="custName" placeholder="Name"><input id="custPhone" placeholder="Mobile number" inputmode="numeric"><textarea id="custAddress" placeholder="Delivery address"></textarea>
+<select id="payment"><option value="COD">Cash on Delivery (COD)</option></select><div class="small">Online payment disabled. Only COD is available.</div>
+<label><input id="agree" type="checkbox" style="width:auto"> I agree to Terms & Conditions: No Return / No Exchange.</label>
+<button class="buy" onclick="placeOrder()">Confirm Order</button><button onclick="closeModal('cartModal')">Close</button>
+</div></div>
+
+<!-- Track -->
+<div id="trackModal" class="modal"><div class="box">
+<h2>📦 My Orders</h2><input id="orderMobile" placeholder="Enter your mobile no." inputmode="numeric"><input id="trackId" placeholder="Tracking ID (optional)"><button class="buy" onclick="trackOrderByMobile()">View My Orders</button><button onclick="trackOrder()">Track by ID</button><div id="trackResult"></div><button onclick="closeModal('trackModal')">Close</button>
+</div></div>
+
+<!-- Offers -->
+<div id="offersModal" class="modal"><div class="box"><h2>🔥 Brand-wise Offers</h2><div id="offerList"></div><button onclick="closeModal('offersModal')">Close</button></div></div>
+<!-- AI -->
+<div id="aiModal" class="modal"><div class="box">
+<h2>🤖 Beauty AI</h2><p>Makeup se related koi bhi question poochiye.</p>
+<input id="aiQuestion" placeholder="Example: Primer ke baad kya lagau?" onkeydown="if(event.key==='Enter')askAI()">
+<button class="buy" onclick="askAI()">Ask Beauty AI</button><div id="aiAnswer" style="background:#fafafa;padding:12px;border-radius:10px;margin-top:10px"></div>
+<hr><h3>✨ Personal Suggestion</h3>
+<input id="aiBudget" type="number" min="1" inputmode="numeric" placeholder="Enter your budget ₹"><select id="skinType"><option value="">Skin Type</option><option>Dry</option><option>Oily</option><option>Combination</option><option>Normal</option></select>
+<select id="desiredLook"><option>Daily Natural</option><option>Office</option><option>Party</option><option>Wedding</option><option>Glam</option></select>
+<button onclick="personalAI()">Suggest Products</button><div id="personalAnswer"></div>
+<button onclick="openArtist()">💄 Book Makeup Artist</button><button onclick="closeModal('aiModal')">Close</button>
+</div></div>
+
+<!-- Artist -->
+<div id="artistModal" class="modal"><div class="box">
+<h2>💄 Book Your Makeup Artist</h2><p>Customer Support: <a href="tel:+91rishikhadiya997@gmail.com">rishikhadiya997@gmail.com</a></p>
+<input id="artistName" placeholder="Name"><input id="artistPhone" placeholder="Mobile">
+<input id="artistDate" type="date"><select id="artistService"><option>Party Makeup</option><option>Bridal Makeup</option><option>Engagement Makeup</option><option>Other</option></select>
+<button class="buy" onclick="bookArtist()">Send Booking Request</button><button onclick="closeModal('artistModal')">Close</button>
+</div></div>
+
+<div id="extraModal" class="modal"><div class="box"><button onclick="closeModal('extraModal')">Close</button><div id="extraContent"></div></div></div>
+<script>
+const ADMIN_PASSWORD="Lakme@9131";
+const defaultProducts=[
+{id:1,name:"Lakmé 9 to 5 Primer + Matte Lip Color",price:599,stock:20,category:"Lip",desc:"Long-lasting matte finish lipstick.",images:[]},
+{id:2,name:"Lakmé Absolute Matte Revolution Lip Color",price:750,stock:15,category:"Lip",desc:"Rich colour with comfortable matte finish.",images:[]},
+{id:3,name:"Lakmé Eyeconic Kajal",price:225,stock:30,category:"Eye",desc:"Smooth kajal for an intense eye look.",images:[]},
+{id:4,name:"Lakmé Absolute Skin Dew Serum",price:899,stock:10,category:"Skin",desc:"Lightweight skincare serum.",images:[]}
+];
+let products=load("rb_products",defaultProducts).map(p=>{
+  const legacyQty=Number(p.quantity);
+  const legacyStock=Number(p.stock);
+  // Older saved products sometimes had quantity but no usable stock value.
+  // Keep the real inventory quantity as the stock source for those records.
+  const stock = Number.isFinite(legacyStock) && legacyStock>0
+    ? legacyStock
+    : (Number.isFinite(legacyQty) && legacyQty>0 ? legacyQty : 0);
+  return {...p, stock, quantity:stock};
+});
+const CART_SESSION_KEY="rb_cart_session_id";
+let cartSessionId=sessionStorage.getItem(CART_SESSION_KEY);
+if(!cartSessionId){
+  cartSessionId="cart_"+Date.now()+"_"+Math.random().toString(36).slice(2);
+  sessionStorage.setItem(CART_SESSION_KEY,cartSessionId);
+}
+const CART_KEY="rb_cart_"+cartSessionId;
+let cart=load(CART_KEY,[]);
+let orders=load("rb_orders",[]);
+let salesHistory=load("rb_sales_history",orders.slice());
+if(!localStorage.getItem("rb_sales_history")){
+  localStorage.setItem("rb_sales_history",JSON.stringify(salesHistory));
+}
+let promo=load("rb_promo",{title:"🔥 RAIPUR BEST OFFER 🔥",date:"Today",amount:"UP TO 30% OFF"});
+let brandOffers=load("rb_brand_offers",[{brand:"Lakmé",description:"Buy 2 = 10% OFF"},{brand:"Maybelline",description:"Flat 15% OFF"}]);
+let offer=load("rb_offer",{mode:"auto",text:"🔥 BUY 2 = 10% OFF | BUY 3+ = LOWEST PRICED ITEM FREE 🎁"});
+let activeCat="All",admin=false;
+let likes=load("rb_likes",[]);
+
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}}
+function syncProductStock(p){
+  if(!p)return;
+  const st=Number(p.stock);
+  const qt=Number(p.quantity);
+  if(!Number.isFinite(st) || st<0){
+    p.stock=Number.isFinite(qt)&&qt>=0?qt:0;
+  }
+  p.quantity=p.stock;
+}
+
+function save(){
+  products.forEach(syncProductStock);
+  localStorage.setItem("rb_products",JSON.stringify(products));
+  sessionStorage.setItem(CART_KEY,JSON.stringify(cart));
+  localStorage.setItem("rb_orders",JSON.stringify(orders));
+  localStorage.setItem("rb_sales_history",JSON.stringify(salesHistory));
+  localStorage.setItem("rb_likes",JSON.stringify(likes))
+}
+function esc(x){return String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function $(id){return document.getElementById(id)}
+function closeModal(id){$(id).style.display="none"}
+function toggleMenu(){let m=$("menu");m.style.display=m.style.display==="block"?"none":"block"}
+function setCat(c){activeCat=c;renderProducts()}
+function openAdminLogin(){ $("menu").style.display="none"; $("loginModal").style.display="block"}
+function loginAdmin(){
+if($("adminPassword").value===ADMIN_PASSWORD){
+  admin=true;
+  let after=$("adminPassword").dataset.afterLogin||"";
+  $("adminPassword").dataset.afterLogin="";
+  closeModal("loginModal");
+  if(after==="inventory"){
+    renderInventory();
+    $("inventoryModal").style.display="block";
+  }else{
+    renderAdmin();
+    $("adminModal").style.display="block";
+  }
+}else alert("Wrong password")
+}
+function logout(){admin=false;closeModal("adminModal")}
+function openCart(){$("menu").style.display="none";renderCart();$("cartModal").style.display="block"}
+function openTrack(){$("menu").style.display="none";$("trackModal").style.display="block"}
+function openAI(){$("menu").style.display="none";$("aiModal").style.display="block"}
+function openArtist(){$("menu").style.display="none";$("artistModal").style.display="block"}
+
+function openOffers(){
+  $("offerList").innerHTML=brandOffers.length?brandOffers.map((x,i)=>`<div class="offerItem"><div class="offerBrand">${i+1}. ${esc(x.brand)}</div><div class="offerDesc">${esc(x.description)}</div></div>`).join(""):"<p>No active offers right now.</p>";
+  $("offersModal").style.display="block";
+}
+function saveBrandOffers(){
+  const raw=$("brandOffers").value.trim();
+  if(!raw)return alert("Brand offers likhiye.");
+  const lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  if(lines.length>15)return alert("Maximum 15 brand offers hi add kar sakte hain.");
+  const parsed=lines.map(line=>{const parts=line.split(/\s*[—:-]\s*/);return{brand:(parts.shift()||"Offer").trim(),description:parts.join(" - ").trim()||"Special offer"}}).filter(x=>x.brand&&x.description);
+  if(!parsed.length)return alert("Valid brand offers nahi mile.");
+  brandOffers=parsed;
+  localStorage.setItem("rb_brand_offers",JSON.stringify(brandOffers));
+  updateBrandOfferCount();
+  renderProducts();
+  alert("Offers saved. Customer ko yahi offers dikhenge.");
+}
+function updateBrandOfferCount(){const el=$("brandOfferCount");if(el)el.textContent=brandOffers.length+"/15 brand offers saved";}
+
+function clearBrandOffers(){if(confirm("Saare brand offers delete karein?")){brandOffers=[];localStorage.setItem("rb_brand_offers","[]");$("brandOffers").value="";}}
+function getAutoProductDisplay(p){
+  const base=Number(p.mrp||p.price||0);
+  if(!p || p.offerType==="manual" || !offer || offer.mode!=="auto"){
+    return {base, after:base, label:""};
+  }
+
+  const raw=String(offer.text||"").trim();
+  const t=raw.toLowerCase().replace(/\s+/g," ");
+
+  // Percentage offer — supports:
+  // "10% OFF", "Buy 1 = 10% OFF", "Buy 2 = 15% off", etc.
+  const pct=t.match(/(\d+(?:\.\d+)?)\s*%\s*(?:off|discount)/i);
+  if(pct){
+    const discount=Number(pct[1]);
+    const after=Math.max(0, Math.round(base*(1-discount/100)));
+    return {base, after, label:discount+"% OFF"};
+  }
+
+  // Flat amount offer — supports "Flat ₹100 OFF" / "₹100 OFF".
+  const flat=t.match(/(?:flat\s*)?₹?\s*(\d+(?:\.\d+)?)\s*(?:off|discount)/i);
+  if(flat){
+    const discount=Number(flat[1]);
+    const after=Math.max(0, Math.round(base-discount));
+    return {base, after, label:"Flat ₹"+discount+" OFF"};
+  }
+
+  // Buy N Get 1 Free: per-item price stays the same; the cart applies
+  // the free lowest-priced qualifying item. Still show the offer beside price.
+  if(/buy\s*\d+.*get\s*1.*free|lowest.*free/i.test(t)){
+    return {base, after:base, label:raw};
+  }
+
+  // If the Admin entered an offer we don't recognize, keep the configured
+  // offer visible without inventing a discount price.
+  return {base, after:base, label:raw};
+}
+function renderProducts(){
+products.forEach(syncProductStock);
+$("promo").textContent=promo.title+" | "+promo.date+" | "+promo.amount;
+$("offer").textContent=offer.text;
+let q=$("search").value.toLowerCase();
+let list=products.filter(p=>(activeCat==="All"||p.category===activeCat)&&(p.name+" "+p.category+" "+p.desc).toLowerCase().includes(q));
+$("products").innerHTML=list.map(p=>`
+<div class="card" onclick="openProduct(${p.id})">
+<img class="pic" src="${p.images?.[0]||placeholder()}">
+<div class="info"><div class="name">${esc(p.name)}</div><div class="desc">${esc(p.desc)}</div><div class="price">${(()=>{
+  const base=Number(p.mrp||p.price||0);
+  if(p.offerType==="manual"){
+    return `${p.mrp&&p.mrp>p.price?`<span style="text-decoration:line-through;color:#888;font-size:12px">₹${p.mrp}</span> `:""}<b>₹${p.price}</b> <span class="tag">After Discount</span>`;
+  }
+  if(p.offerType==="auto"){
+    const ao=getAutoProductDisplay(p);
+    return `${ao.after<ao.base?`<span style="text-decoration:line-through;color:#888;font-size:12px">₹${ao.base}</span> `:""}<b>₹${ao.after}</b> <span class="tag">After Discount${ao.label?` • ${ao.label}`:""}</span>`;
+  }
+  return `₹${p.price}`;
+})()}</div>
+<div style="font-size:12px;color:${p.stock>0?'#188038':'#d32f2f'}">Available: ${p.stock}</div>
+<button class="buy" onclick="event.stopPropagation();addCart(${p.id})">Add to Cart</button></div></div>`).join("")||"<p>No products found.</p>";
+updateCount()
+}
+function placeholder(){return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500"><rect width="100%" height="100%" fill="#eee"/><text x="50%" y="50%" text-anchor="middle" fill="#999" font-size="22">Product Photo</text></svg>')}
+function addCart(id){let p=products.find(x=>x.id===id);if(p)syncProductStock(p);let qty=cart.filter(x=>x===id).length;if(!p||p.stock<=qty)return alert("Available quantity khatam hai.");cart.push(id);save();updateCount();alert("Product cart mein add ho gaya")}
+function updateCount(){$("cartCount").textContent=cart.length}
+function openProduct(id){let p=products.find(x=>x.id===id);if(!p)return;let related=products.filter(x=>x.id!==id&&x.category===p.category).slice(0,4);$("productDetail").innerHTML=`
+<h2>${esc(p.name)}</h2><div class="thumbRow">${(p.images?.length?p.images:[placeholder()]).map(x=>`<img class="thumb" src="${x}">`).join("")}</div>
+<img style="width:100%;max-height:330px;object-fit:contain" src="${p.images?.[0]||placeholder()}"><p>${esc(p.desc)}</p>
+${(p.shadeNames||[]).length?`<label style="display:block;margin:10px 0"><b>Select Shade:</b><select id="selectedShade"><option value="">Select shade</option>${p.shadeNames.map(x=>`<option>${esc(x)}</option>`).join("")}</select></label>`:""}
+<div style="font-size:22px;font-weight:700">${(()=>{
+  if(p.offerType==="manual") return `${p.mrp&&p.mrp>p.price?`<span style="text-decoration:line-through;color:#888;font-size:14px">₹${p.mrp}</span> `:""}₹${p.price} <span class="tag">After Discount ${p.manualDiscount||0}% OFF</span>`;
+  if(p.offerType==="auto"){
+    const ao=getAutoProductDisplay(p);
+    return `<span style="${ao.after<ao.base?"text-decoration:line-through;color:#888;font-size:14px":""}">₹${ao.base}</span> <b>₹${ao.after}</b> <span class="tag">After Discount${ao.label?` • ${ao.label}`:""}</span>`;
+  }
+  return `₹${p.price}`;
+})()}</div>
+<button class="buy" onclick="addCart(${p.id})">Add to Cart</button>
+<h3>✨ You may also like</h3>${related.map(x=>`<div class="ordercard">${esc(x.name)} — ₹${x.price}</div>`).join("")||"No related products."}`;
+$("productModal").style.display="block"}
+
+function getAutoOfferDiscount(items,subtotal){
+  const offerText=(offer&&offer.text?offer.text:"").trim().toLowerCase();
+  if(!offerText || !items.length) return 0;
+
+  // Manual-offer products never receive the Auto Offer.
+  const eligible=items.filter(x=>String(x.p.offerType||"").toLowerCase()!=="manual");
+  const prices=eligible.flatMap(x=>Array(Number(x.q)||0).fill(Number(x.p.price)||0));
+  const eligibleSubtotal=eligible.reduce((s,x)=>s+(Number(x.p.price)||0)*(Number(x.q)||0),0);
+  if(!prices.length || eligibleSubtotal<=0) return 0;
+
+  // Buy X Get Y Free: free items are the lowest-priced eligible units.
+  const buyGet=offerText.match(/buy\s*(\d+)\s*(?:get|and\s*get)\s*(\d+)\s*free/);
+  if(buyGet){
+    const buy=Number(buyGet[1]), get=Number(buyGet[2]);
+    if(buy>0 && get>0 && prices.length>=buy+get){
+      return prices.sort((a,b)=>a-b).slice(0,get).reduce((s,p)=>s+p,0);
+    }
+  }
+
+  // Buy X = Y% OFF (discount applies to the eligible subtotal).
+  const buyPct=offerText.match(/buy\s*(\d+)\s*(?:=|gets?|for)\s*(\d+(?:\.\d+)?)\s*%\s*(?:off|discount)/);
+  if(buyPct){
+    const req=Number(buyPct[1]), pct=Number(buyPct[2]);
+    if(req>0 && prices.length>=req) return eligibleSubtotal*pct/100;
+  }
+
+  // Generic percentage offer, e.g. "15% OFF" or "Flat 15% OFF".
+  const pct=offerText.match(/(\d+(?:\.\d+)?)\s*%\s*(?:off|discount)/);
+  if(pct){
+    const value=Number(pct[1]);
+    if(value>0) return Math.min(eligibleSubtotal,eligibleSubtotal*value/100);
+  }
+
+  // Flat rupee offer, e.g. "Flat ₹100 OFF".
+  const flat=offerText.match(/flat\s*₹?\s*(\d+)\s*(?:off|discount)?/);
+  if(flat) return Math.min(eligibleSubtotal,Number(flat[1]));
+
+  return 0;
+}
+function renderCart(){
+ let count={};cart.forEach(id=>count[id]=(count[id]||0)+1);
+ let items=Object.entries(count).map(([id,q])=>{let p=products.find(x=>x.id==id);return p?{p,q}:null}).filter(Boolean);
+ $("cartItems").innerHTML=items.length?items.map(x=>`<div class="ordercard"><b>${esc(x.p.name)}</b><br>₹${x.p.price} × ${x.q}<br><button onclick="removeOne(${x.p.id})">−</button> <button onclick="addCart(${x.p.id})">+</button></div>`).join(""):"Cart empty";
+ let subtotal=items.reduce((s,x)=>s+(Number(x.p.price)||0)*(Number(x.q)||0),0), discount=getAutoOfferDiscount(items,subtotal), total=Math.max(0,Math.round(subtotal-discount));
+ $("cartTotal").innerHTML=`Subtotal: ₹${subtotal}<br><span style="color:#188038">Offer Discount: −₹${Math.round(discount)}</span><br><b>Final Total: ₹${total}</b>`;
+ $("applyOfferBtn").style.display=items.length?"inline-block":"none";
+ $("applyOfferBtn").textContent=discount>0?"🎁 Offer Applied ✓":"🎁 Apply Offer";
+ $("offerApplied").textContent=discount>0?"Offer applied: "+(offer&&offer.text?offer.text:""):"";
+}
+function removeOne(id){let i=cart.indexOf(id);if(i>=0)cart.splice(i,1);save();renderCart();updateCount()}
+
+function applyCurrentOffer(){
+  sessionStorage.setItem("rb_offer_applied","1");
+  renderCart();
+  const txt=offer&&offer.text?offer.text:"No auto offer set";
+  alert("Current Auto Offer: "+txt+"\nDiscount cart total mein calculate ho raha hai.");
+}
+
+function placeOrder(){
+  try{
+    if(!Array.isArray(cart) || cart.length===0){
+      return alert("Cart empty hai. Product ko Add to Cart karke dobara try karein.");
+    }
+
+    const name=($("custName")?.value||"").trim();
+    const phone=($("custPhone")?.value||"").replace(/\D/g,"");
+    const address=($("custAddress")?.value||"").trim();
+
+    if(!name)return alert("Customer name bhariye");
+    if(!/^\d{10}$/.test(phone))return alert("Valid 10 digit mobile number dijiye");
+    if(!address)return alert("Delivery address bhariye");
+    if($("agree") && !$("agree").checked)return alert("Terms & Conditions ko agree karein");
+
+    const counts={};
+    cart.forEach(id=>{counts[String(id)]=(counts[String(id)]||0)+1});
+
+    const items=[];
+    for(const id in counts){
+      const p=products.find(x=>String(x.id)===String(id));
+      if(!p)return alert("Cart ka product inventory me nahi mila: "+id);
+
+      // Accept stock from either field and normalize numeric strings.
+      const raw=(p.stock!==undefined && p.stock!==null)?p.stock:p.quantity;
+      const available=parseInt(raw,10);
+      if(!Number.isFinite(available) || available<counts[id]){
+        return alert(p.name+" ka stock available nahi hai. Available stock: "+(Number.isFinite(available)?available:0));
+      }
+
+      items.push({
+        id:p.id,
+        name:p.name,
+        qty:counts[id],
+        price:Number(p.price||0)
+      });
+    }
+
+    const subtotal=items.reduce((sum,x)=>sum+x.price*x.qty,0);
+
+    // Apply the app's existing automatic offer engine when available.
+    let discount=0;
+    try{
+      if(typeof getAutoOfferDiscount==="function")
+        discount=Number(getAutoOfferDiscount(items,subtotal)||0);
+    }catch(e){discount=0}
+
+    // Delivery settings are optional.
+    let delivery=0;
+    try{
+      const d=JSON.parse(localStorage.getItem("rb_delivery")||"{}");
+      const base=Math.max(0,subtotal-discount);
+      delivery=(Number(d.freeAbove)>0 && base>=Number(d.freeAbove))
+        ?0:Number(d.charge||0);
+    }catch(e){}
+
+    const total=Math.max(0,Math.round(subtotal-discount+delivery));
+    const tracking="RB"+Date.now().toString().slice(-8);
+
+    // Deduct stock only after all validations pass.
+    items.forEach(item=>{
+      const p=products.find(x=>String(x.id)===String(item.id));
+      const available=parseInt((p.stock!==undefined&&p.stock!==null)?p.stock:p.quantity,10);
+      p.stock=Math.max(0,available-item.qty);
+      if("quantity" in p)p.quantity=p.stock;
+    });
+
+    const order={
+      id:Date.now(),
+      trackingId:tracking,
+      name,
+      phone,
+      address,
+      items,
+      subtotal,
+      discount,
+      delivery,
+      total,
+      payment:($("payment")?.value)||"COD",
+      date:new Date().toISOString(),
+      status:"Order Confirmed"
+    };
+
+    if(!Array.isArray(orders))orders=[];
+    orders.push(order);
+    if(!Array.isArray(salesHistory))salesHistory=[];
+    salesHistory.push({...order});
+
+    // Loyal customer record.
+    try{
+      let loyal=JSON.parse(localStorage.getItem("rb_loyal_customers")||"[]");
+      const old=loyal.find(x=>String(x.phone)===phone);
+      if(old){
+        old.name=name; old.lastPurchase=order.date; old.purchases=(old.purchases||0)+1;
+      }else{
+        loyal.push({name,phone,firstPurchase:order.date,lastPurchase:order.date,purchases:1});
+      }
+      localStorage.setItem("rb_loyal_customers",JSON.stringify(loyal));
+    }catch(e){}
+
+    cart=[];
+    try{sessionStorage.removeItem(CART_KEY)}catch(e){}
+    try{sessionStorage.removeItem("rb_offer_applied")}catch(e){}
+
+    // Persist using the app's existing save function.
+    try{if(typeof save==="function")save()}catch(e){
+      try{localStorage.setItem("rb_products",JSON.stringify(products))}catch(_){}
+    }
+
+    try{renderProducts()}catch(e){}
+    try{updateCount()}catch(e){}
+    try{closeModal("cartModal")}catch(e){}
+
+    openExtra("🎉 Order Confirmed",
+      `<div style="text-align:center">
+        <div style="font-size:48px">✅</div>
+        <h2 style="color:#188038">Thank You!</h2>
+        <p>Your order successfully place ho gaya.</p>
+        <p><b>Order ID:</b> ${esc(tracking)}</p>
+        <p><b>Tracking ID:</b> ${esc(tracking)}</p>
+        <p><b>Total:</b> ₹${total}</p>
+        <p class="small">My Orders mein jaakar order status aur tracking ID dekh sakte hain.</p>
+        <button class="buy" onclick="closeModal('extraModal')">Done</button>
+      </div>`);
+  }catch(err){
+    console.error("placeOrder error:",err);
+    alert("Order place karte waqt error aa gaya. Please page refresh karke dobara try karein.");
+  }
+}
+function trackOrderByMobile(){var ph=$("orderMobile").value.trim();if(!ph)return alert("Mobile number dijiye");var list=orders.filter(function(o){return o.phone===ph});if(!list.length){$("trackResult").innerHTML="<p>❌ Is mobile number se koi order nahi mila.</p>";return}$("trackResult").innerHTML=list.slice().reverse().map(function(o){return '<div class="ordercard"><b>Tracking ID: '+esc(o.trackingId)+'</b><br>Order Date: '+new Date(o.date).toLocaleString()+'<br>Status: <b>'+esc(o.status)+'</b><br>Total: ₹'+o.total+'<br>Items: '+o.items.map(function(x){return esc(x.name)+" × "+x.qty}).join(", ")+'</div>'}).join("")}
+function trackOrder(){let id=$("trackId").value.trim().toUpperCase(),o=orders.find(x=>x.trackingId===id);if(!o){$("trackResult").innerHTML="<p>❌ Tracking ID nahi mila.</p>";return}let level=o.status==="Delivered"?3:o.status==="Out for Delivery"?2:o.status==="Packed"?1:0;$("trackResult").innerHTML=`<div class="ordercard"><b>${esc(o.trackingId)}</b><br>₹${o.total}<br>${new Date(o.date).toLocaleString()}<div class="steps"><div class="step ${level>=0?'on':''}">Confirmed</div><div class="step ${level>=1?'on':''}">Packed</div><div class="step ${level>=2?'on':''}">Out for Delivery</div><div class="step ${level>=3?'on':''}">Delivered</div></div><b>${esc(o.status)}</b></div>`}
+
+function renderAdmin(){
+let sales=salesHistory.reduce((s,o)=>s+Number(o.total||0),0),phones=new Set(orders.map(o=>o.phone));$("sOrders").textContent=orders.length;$("sSales").textContent="₹"+sales;$("sCustomers").textContent=phones.size;$("sActive").textContent=orders.filter(o=>o.status!=="Delivered").length;
+$("promoTitle").value=promo.title;$("promoDate").value=promo.date;$("promoAmount").value=promo.amount;$("offerMode").value=offer.mode;$("offerText").value=offer.text;$("brandOffers").value=brandOffers.map(x=>x.brand+" — "+x.description).join("\n");updateBrandOfferCount();
+let q=$("adminSearch").value.toLowerCase();let list=orders.slice().reverse().filter(o=>(o.name+" "+o.phone+" "+o.trackingId).toLowerCase().includes(q));
+$("adminOrders").innerHTML=list.map(o=>`<div class="ordercard"><b>👤 ${esc(o.name)}</b><br>📱 ${esc(o.phone)}<br>📦 ${esc(o.trackingId)}<br>📅 ${new Date(o.date).toLocaleString()}<br>🛍️ ${o.items.map(x=>esc(x.name)+" × "+x.qty).join(", ")}<br>💳 ${o.payment} • ₹${o.total}<br>🏠 ${esc(o.address)}<br><select onchange="setStatus(${o.id},this.value)"><option ${o.status==="Order Confirmed"?"selected":""}>Order Confirmed</option><option ${o.status==="Packed"?"selected":""}>Packed</option><option ${o.status==="Out for Delivery"?"selected":""}>Out for Delivery</option><option ${o.status==="Delivered"?"selected":""}>Delivered</option></select><br><button style="background:#b00020;color:#fff" onclick="deleteOrder(${o.id})">🗑️ Delete This Order</button></div>`).join("")||"No orders yet"}
+function addDeliveredCustomerToLoyal(o){
+  if(!o || o.status!=="Delivered") return;
+  let loyal=load("rb_loyal_customers",[]);
+  let now=new Date().toISOString();
+  let lc=loyal.find(x=>x.phone===o.phone);
+  if(!lc){
+    loyal.push({
+      name:o.name,
+      phone:o.phone,
+      firstPurchase:o.date||now,
+      lastPurchase:now,
+      purchases:1,
+      lastTrackingId:o.trackingId,
+      status:"Delivered"
+    });
+  }else{
+    lc.name=o.name||lc.name;
+    lc.lastPurchase=now;
+    lc.purchases=(lc.purchases||0)+1;
+    lc.lastTrackingId=o.trackingId;
+    lc.status="Delivered";
+  }
+  localStorage.setItem("rb_loyal_customers",JSON.stringify(loyal));
+}
+
+function setStatus(id,s){
+  let o=orders.find(x=>x.id===id);
+  if(!o)return;
+  o.status=s;
+  let h=salesHistory.find(x=>x.id===id);
+  if(h)h.status=s;
+  if(s==="Delivered") addDeliveredCustomerToLoyal(o);
+  save();
+  renderAdmin();
+}
+function deleteOrder(id){
+  let o=orders.find(x=>x.id===id); if(!o)return;
+  if(!confirm("Is individual order ko delete karein? Sales History aur Loyal Customer record delete nahi hoga."))return;
+  orders=orders.filter(x=>x.id!==id);
+  save(); renderAdmin(); alert("Order deleted successfully");
+}
+function savePromo(){promo={title:$("promoTitle").value||"🔥 RAIPUR BEST OFFER 🔥",date:$("promoDate").value||"Today",amount:$("promoAmount").value||"UP TO 30% OFF"};localStorage.setItem("rb_promo",JSON.stringify(promo));renderProducts();alert("Top banner updated")}
+function saveOffer(){offer={mode:$("offerMode").value,text:$("offerText").value||"🔥 BEAUTY OFFER 🔥"};localStorage.setItem("rb_offer",JSON.stringify(offer));renderProducts();renderInventory();alert("Offer updated — Auto Offer product prices refreshed")}
+function addProduct(){
+let name=$("pName").value.trim(),
+    price=Number($("pPrice").value),
+    stock=Number($("pStock").value||0),
+    cat=$("pCat").value,
+    desc=$("pDesc").value.trim(),
+    expiry=$("pExp").value||"",
+    files=[...$("pImage").files],
+    offerType=$("pOfferType").value,
+    manualPct=Number($("pManualOff").value||0);
+
+if(!name||!price)return alert("Name aur price bharna zaroori hai");
+if(stock<0)return alert("Quantity sahi dalein");
+if(files.length>4)return alert("Maximum 4 photos add kar sakte hain");
+
+let imgs=[],done=0;
+if(!files.length)finish();
+else files.slice(0,4).forEach(f=>{
+  let r=new FileReader();
+  r.onload=()=>{
+    imgs.push(r.result); done++;
+    if(done===Math.min(files.length,4))finish()
+  };
+  r.readAsDataURL(f)
+});
+
+function finish(){
+  let finalPrice=offerType==="manual"&&manualPct>0
+    ?Math.round(price*(1-manualPct/100))
+    :price;
+
+  products.unshift({
+    id:Date.now(),
+    name,
+    price:finalPrice,
+    mrp:price,
+    manualDiscount:offerType==="manual"?manualPct:0,
+    offerType,
+    stock,
+    quantity:stock,
+    expiryDate:expiry,
+    category:cat,
+    desc,
+    images:imgs
+  });
+
+  save();
+  renderProducts();
+  renderInventory();
+  alert("Product added aur Inventory mein save ho gaya");
+}
+}
+function deleteInventoryProduct(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  if(!confirm("Delete "+p.name+" from Inventory?"))return;
+
+  products=products.filter(x=>x.id!==id);
+
+  // Remove this product from the current customer's private cart only.
+  cart=cart.filter(x=>x!==id);
+  save();
+
+  renderInventory();
+  renderProducts();
+  updateCount();
+  renderCart();
+  alert("Product deleted from Inventory.");
+}
+
+function openInventory(){
+  $("menu").style.display="none";
+  if(!admin){
+    $("loginModal").style.display="block";
+    $("adminPassword").focus();
+    $("adminPassword").dataset.afterLogin="inventory";
+    return;
+  }
+  renderInventory();
+  $("inventoryModal").style.display="block";
+}
+
+function toggleAllInventory(checked){document.querySelectorAll('.inventoryCheck').forEach(x=>x.checked=checked);}
+function deleteSelectedInventory(){
+ const ids=[...document.querySelectorAll('.inventoryCheck:checked')].map(x=>Number(x.value));
+ if(!ids.length)return alert('Pehle products select karein.');
+ if(!confirm(ids.length+' selected product(s) delete karein?'))return;
+ products=products.filter(p=>!ids.includes(Number(p.id)));
+ save(); renderInventory(); renderProducts(); updateCount();
+ const all=document.getElementById('inventorySelectAll'); if(all) all.checked=false;
+}
+function renderInventory(){
+ products.forEach(syncProductStock);
+ const q=($('inventorySearch')?.value||'').toLowerCase().trim();
+ const list=products.filter(p=>(p.name+' '+(p.category||'')+' '+(p.desc||'')+' '+(p.shadeNames||[]).join(' ')).toLowerCase().includes(q));
+ $('inventoryList').innerHTML=list.length?list.map(p=>{
+  const expiry=p.expiryDate||'Not set'; const status=p.stock>0?'In Stock':'Out of Stock';
+  const offer=p.offerType==='manual'?('Manual Offer: '+(p.manualDiscount||0)+'%'):'Auto Offer';
+  const shades=p.shadeNames||[];
+  return `<div class="ordercard">
+   <label><input class="inventoryCheck" type="checkbox" value="${p.id}" style="width:auto"> Select</label>
+   <div style="display:flex;gap:10px;align-items:flex-start;margin-top:6px">
+    <img src="${p.images?.[0]||placeholder()}" style="width:70px;height:70px;object-fit:cover;border-radius:8px">
+    <div style="flex:1"><b>${esc(p.name)}</b><br>Brand: Lakmé<br>Category: ${esc(p.category||'-')}<br>MRP: ₹${Number(p.mrp||p.price)}<br>Quantity: <b>${Number(p.stock||0)}</b> (${status})<br>Expiry: ${esc(expiry)}<br>${offer}<br>Shades: <b>${shades.length}</b></div>
+   </div>
+   ${shades.length?`<div class="small" style="margin-top:7px"><b>Shade names:</b> ${esc(shades.join(', '))}</div>`:'<div class="small" style="margin-top:7px">Shade names: Product-specific shade list not present in current file.</div>'}
+   <div class="small" style="margin-top:7px">Photos: ${(p.images||[]).filter(Boolean).length}/4 • Video: ${p.video?'Added':'Not added'}</div>
+   <div class="small" style="margin-top:7px">${esc(p.desc||'No description')}</div>
+   <button class="danger" onclick="deleteInventoryProduct(${p.id})">🗑️ Delete Product</button>
+  </div>`;
+ }).join(''):'<p>No inventory product found.</p>';
+}
+
+
+function askAI(){
+let q=$("aiQuestion").value.trim().toLowerCase();if(!q)return alert("Question likhiye");
+let a;
+if(q.includes("primer")&&(q.includes("baad")||q.includes("after")||q.includes("next")))a="Primer ke baad foundation/skin tint, phir zarurat ho to concealer, setting powder, blush/contour aur eye makeup. Daytime mein sunscreen makeup se pehle.";
+else if(q.includes("primer")&&(q.includes("benefit")||q.includes("fayda")||q.includes("kaam")))a="Primer smoother-looking base banane aur makeup ko better hold karne mein help karta hai. Oily skin ke liye mattifying aur dry skin ke liye hydrating primer useful ho sakta hai.";
+else if(q.includes("foundation"))a="Foundation complexion ko even-looking banata hai. Shade jawline par test karein. Oily skin ke liye lightweight/matte aur dry skin ke liye hydrating formula try karein.";
+else if(q.includes("concealer"))a="Concealer under-eye ya required areas par small amount mein lagakar blend karein.";
+else if(q.includes("blush"))a="Blush cheeks ko fresh look deta hai. Small amount se start karke gently blend karein.";
+else if(q.includes("lipstick")||q.includes("lip color"))a="Lipstick colour aur finish deta hai. Lips moisturise karke excess balm remove karein, phir lip colour lagayein.";
+else if(q.includes("kajal")||q.includes("eyeliner"))a="Kajal/eyeliner eyes ko define karta hai. Daily look ke liye thin line try karein.";
+else if(q.includes("mascara"))a="Mascara lashes ko darker aur defined-looking banata hai. Carefully apply karein.";
+else if(q.includes("powder"))a="Setting powder shine reduce aur makeup set karne mein help karta hai. Oily areas par thin layer use karein.";
+else if(q.includes("step")||q.includes("routine")||q.includes("sequence"))a="Basic sequence: moisturizer → sunscreen (daytime) → primer → foundation → concealer → powder → blush/contour → eyes → lipstick → optional setting spray.";
+else if(q.includes("oily"))a="Oily skin ke liye lightweight, oil-control/mattifying formulas useful ho sakte hain.";
+else if(q.includes("dry"))a="Dry skin ke liye hydrating skincare aur comfortable, non-drying makeup textures choose karein.";
+else a="Aap primer, foundation, concealer, blush, lipstick, kajal, mascara, makeup steps aur skin type ke baare mein pooch sakte hain. Exact question poochiye, main guide karunga.";
+$("aiAnswer").innerHTML="<b>🤖 Beauty AI:</b><br>"+a}
+function personalAI(){
+let s=$("skinType").value,l=$("desiredLook").value,b=Number($("aiBudget").value);
+if(!s)return alert("Skin type select karein");
+if(!b||b<=0)return alert("Apna budget amount enter karein");
+let m=products.slice().filter(p=>Number(p.price)<=b).sort((a,b)=>a.price-b.price).slice(0,8);
+$("personalAnswer").innerHTML="<div class='ordercard'><b>🤖 Beauty AI Suggestion</b><br>Skin: "+esc(s)+"<br>Budget: ₹"+esc(b)+"<br>Look: "+esc(l)+"<br><br>Recommended store products within your budget:<br>"+(m.length?m.map(p=>esc(p.name)+" — ₹"+p.price).join("<br>"):"Aapke budget ke andar abhi koi available product nahi mila.")+"</div>"
+}
+function bookArtist(){let n=$("artistName").value.trim(),p=$("artistPhone").value.trim(),d=$("artistDate").value,s=$("artistService").value;if(!n||!p||!d)return alert("Name, mobile aur date bharna zaroori hai");let msg="💄 Makeup Artist Booking%0A%0A👤 Customer Name: "+encodeURIComponent(n)+"%0A📱 Mobile: "+encodeURIComponent(p)+"%0A📅 Date: "+encodeURIComponent(d)+"%0A💄 Service: "+encodeURIComponent(s)+"%0A%0APlease contact customer for confirmation.";window.open("https://wa.me/91rishikhadiya997@gmail.com?text="+msg,"_blank")}
+
+function getLocation(){if(!navigator.geolocation)return alert("Location supported nahi hai");navigator.geolocation.getCurrentPosition(function(pos){selectedLocation="https://www.google.com/maps?q="+pos.coords.latitude+","+pos.coords.longitude;$("locationStatus").innerHTML='<a href="'+selectedLocation+'" target="_blank">📍 Google Maps location selected</a>'},function(){alert("Location permission allow karein.")})}
+function openExtra(title,html){$("extraContent").innerHTML='<h2>'+title+'</h2>'+html;$("extraModal").style.display="block"}
+function openMyOrders(){var html='<p>Apna mobile number enter karke order status dekhein:</p><input id="myOrderMobile" placeholder="Enter your mobile no." inputmode="numeric"><button onclick="showMyOrdersByMobile()">View Orders</button><div id="myOrdersResult"></div>';openExtra("📦 My Orders",html);return; var oldhtml=orders.length?orders.slice().reverse().map(function(o){return '<div class="ordercard"><b>'+esc(o.trackingId)+'</b><br>'+esc(o.name)+' • '+esc(o.phone)+'<br>'+new Date(o.date).toLocaleString()+'<br>Status: <b>'+esc(o.status)+'</b></div>'}).join(""):"<p>No orders yet.</p>";openExtra("📦 My Orders",html)}
+function showMyOrdersByMobile(){var ph=$("myOrderMobile").value.trim();var list=orders.filter(function(o){return o.phone===ph});$("myOrdersResult").innerHTML=list.length?list.slice().reverse().map(function(o){return '<div class="ordercard"><b>'+esc(o.trackingId)+'</b><br>'+new Date(o.date).toLocaleString()+'<br>Status: <b>'+esc(o.status)+'</b><br>Total: ₹'+o.total+'<br>Items: '+o.items.map(function(x){return esc(x.name)+" × "+x.qty}).join(", ")+'</div>'}).join(""):"<p>Order nahi mila.</p>"}
+function openTrackWith(id){closeModal("extraModal");$("trackId").value=id;openTrack();trackOrder()}
+function toggleLike(id){likes=likes.includes(id)?likes.filter(function(x){return x!==id}):likes.concat(id);save();renderProducts()}
+function openLikes(){var arr=products.filter(function(p){return likes.includes(p.id)});openExtra("♡ My Likes",arr.length?arr.map(function(p){return '<div class="ordercard"><b>'+esc(p.name)+'</b> — ₹'+p.price+' <button onclick="addCart('+p.id+')">Add to Cart</button></div>'}).join(""):"<p>No liked products.</p>")}
+function openProductRequest(){openExtra("📝 Product Request",'<p>Aap koi bhi brand ka koi bhi product request kar sakte hain.</p><input id="reqName" placeholder="Name"><input id="reqPhone" placeholder="Mobile No."><textarea id="reqText" placeholder="Requirement"></textarea><input id="reqPhoto" type="file" accept="image/*"><p>Emergency request for extra charge support: <a href="mailto:rishikhadiya997@gmail.com">rishikhadiya997@gmail.com</a></p><button onclick="sendProductRequestEmail()">Send Request</button>')}
+function sendProductRequestEmail(){var name=$("reqName").value.trim(),phone=$("reqPhone").value.trim(),text=$("reqText").value.trim();if(!name||!phone||!text)return alert("Name, mobile aur requirement bharna zaroori hai");var body=encodeURIComponent("Customer Name: "+name+"\nMobile: "+phone+"\nRequirement: "+text);window.location.href="mailto:rishikhadiya997@gmail.com?subject="+encodeURIComponent("Product Request - "+name)+"&body="+body}
+function openDeliveryRequest(){openExtra("🚚 Delivery Request",'<input id="delTrack" placeholder="Tracking ID"><textarea id="delText" placeholder="Delivery date request"></textarea><button onclick="sendDeliveryRequestEmail()">Send Request</button>')}
+function sendDeliveryRequestEmail(){var t=$("delTrack").value.trim(),text=$("delText").value.trim();if(!t||!text)return alert("Tracking ID aur request bharna zaroori hai");var body=encodeURIComponent("Tracking ID: "+t+"\nDelivery Request: "+text);window.location.href="mailto:rishikhadiya997@gmail.com?subject="+encodeURIComponent("Delivery Request - "+t)+"&body="+body}
+function openFeedback(){openExtra("✉️ Customer Support",'<input id="supportName" placeholder="Name"><input id="supportMobile" type="tel" placeholder="Mobile No."><textarea id="supportMessage" placeholder="Your Concern"></textarea><button onclick="sendSupportConcern()">Submit</button>')}
+function sendSupportConcern(){var n=$("supportName").value.trim(),p=$("supportMobile").value.trim(),m=$("supportMessage").value.trim();if(!n||!p||!m)return alert("Name, mobile no. aur your concern bharna zaroori hai");var body=encodeURIComponent("Customer Name: "+n+"\nMobile No.: "+p+"\n\nYour Concern:\n"+m);window.location.href="mailto:rishikhadiya997@gmail.com?subject="+encodeURIComponent("Customer Support - "+n)+"&body="+body}
+
+function openLoyalCustomers(){var rows=load("rb_loyal_customers",[]);openExtra("⭐ Loyal Customers",rows.length?'<label><input id="selectAllLoyal" type="checkbox" onchange="document.querySelectorAll(\'.loyal\').forEach(function(x){x.checked=this.checked},this)"> Select All</label><textarea id="loyalMsg" placeholder="Offer/message"></textarea>'+rows.map(function(x,i){return '<p><label><input class="loyal" type="checkbox" data-phone="'+esc(x.phone)+'"> '+esc(x.name)+' • '+esc(x.phone)+' • Purchases: '+(x.purchases||1)+' • Last: '+new Date(x.lastPurchase).toLocaleDateString()+'</label> <button style="background:#b00020" onclick="deleteLoyal('+i+')">Delete</button></p>'}).join('')+'<button onclick="sendLoyalWhatsApp()">Send Selected on WhatsApp</button>':"<p>No loyal customers yet.</p>")}
+function deleteLoyal(i){if(!confirm("Is loyal customer ko delete karein?"))return;var rows=load("rb_loyal_customers",[]);rows.splice(i,1);localStorage.setItem("rb_loyal_customers",JSON.stringify(rows));openLoyalCustomers()}
+function sendLoyalWhatsApp(){var msg=encodeURIComponent($("loyalMsg").value||"Raipur Beauty special offer");var ps=[].slice.call(document.querySelectorAll(".loyal:checked")).map(function(x){return x.dataset.phone.replace(/\D/g,"")});if(!ps.length)return alert("Customer select karein");ps.forEach(function(ph){window.open("https://wa.me/91"+ph+"?text="+msg,"_blank")})}
+function deleteCustomerData(){
+  var q=$("adminSearch").value.trim().toLowerCase();
+  if(!q)return alert("Search box mein customer name, mobile ya tracking ID dijiye");
+  var idx=orders.findIndex(function(o){
+    return (o.name+" "+o.phone+" "+o.trackingId).toLowerCase().includes(q)
+  });
+  if(idx<0)return alert("Customer/order nahi mila");
+  if(confirm("Customer/order data delete karein? Sales History aur Loyal Customer record delete nahi hoga.")){
+    orders.splice(idx,1);
+    save();
+    renderAdmin();
+    alert("Customer data deleted. Sales History safe hai.");
+  }
+}
+renderProducts();
+</script>
+</body>
+</html>
